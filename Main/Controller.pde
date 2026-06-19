@@ -22,7 +22,7 @@ public abstract class Controller extends PlaceObject {
         rect(x-w/2,y-h/2, w,h);
     }
     public boolean isWithin(){
-        if(x-w/2<mouseX&&mouseX<x+w/2&&y-h/2<mouseY&&mouseY<y+h/2){
+        if(x-w/2<mouseX&&mouseX<x+w/2&&y-h<mouseY&&mouseY<y+h){
             return true;
         } else {
             return false;
@@ -30,6 +30,9 @@ public abstract class Controller extends PlaceObject {
     }
     public int getLevel(){
         return level;
+    }
+    public void setZeroLevel(){
+        level = 0;
     }
 
 

@@ -6,4 +6,7 @@ public static class TimeKeeper{
     public static int getTime(){
         return spent;
     }
+    public static void tick(){
+        spent++;
+    }
 }

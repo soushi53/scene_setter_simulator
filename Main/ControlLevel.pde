@@ -19,4 +19,11 @@ public class ControlLevel extends Controller{
         }
         level = (int)(((defaulty-y)*255/length));
     }
+    public void display(){
+        fill(0,0,0);
+        strokeWeight(2);
+        stroke(255);
+        rect(x-w/2,(defaulty+h/2),w,-length-h);
+        super.display();
+    }
 }

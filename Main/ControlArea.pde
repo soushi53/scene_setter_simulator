@@ -32,6 +32,9 @@ public void adjustTarget(){
                         break;
                     }
             }
+            if(type=="P"){
+                t.setPulseInterval(level);
+            }
 
         }
     }
@@ -54,7 +57,9 @@ public void adjustTarget(){
             case "LED_B":
                 adjustTarget("B",level);
                 break;
-            case "LED_E":
+            case "LED_P":
+                adjustTarget("P",level);
+            default:
                 adjustTarget(level);
                 break;
         }

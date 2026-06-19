@@ -1,3 +1,3 @@
 public static class Const {
-    final static int FPS = 60;
+    final static int FPS = 30;
 }
