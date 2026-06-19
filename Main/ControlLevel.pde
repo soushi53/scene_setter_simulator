@@ -1,23 +1,22 @@
 import java.util.*;
 public class ControlLevel extends Controller{
-    public ControlLevel(int x, int y, int w, int h, ArrayList<Light> targets){
-        super(x,y, w, h,targets);
+    protected int length;
+    protected int defaulty;
+    public ControlLevel(int x, int y, int w, int h, int length, String objectName, ArrayList<? extends Light> targets){
+        super(x,y, w, h,objectName,targets);
+        this.length = length;
+        defaulty = y;
     }
-    public void move(){
-        int startx = 0;
-        int starty = 0;
-        if(x-w/2<mouseX<x+w/2&&y-h/2<mouseY<y+h/2&&mousePressed){
-            if(!dragging){
-                dragging = true;
-                startx = mouseX;
-                starty = mouseY;
-            }
-        } else {
-            dragging = false;
+    public void exec(){
+        if(isWithin()&&mousePressed){
+            y = mouseY;
         }
-
-        if(dragging){
-
+        if(defaulty < y){
+            y = defaulty;
         }
+        if(defaulty - length > y){
+            y = defaulty - length;
+        }
+        level = (int)(((defaulty-y)*255/length));
     }
 }

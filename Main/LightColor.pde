@@ -2,6 +2,9 @@ public abstract class LightColor extends Light{
     protected int r = 0;
     protected int g = 0;
     protected int b = 0;
+    public LightColor(int x, int y, String objectName){
+        super(x,y,objectName);
+    }
     public void setR(int r){
         this.r = r;
     }
